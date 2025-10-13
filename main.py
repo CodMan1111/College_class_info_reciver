@@ -4,7 +4,7 @@ import telepot
 time_interval = 5
 
 #Telegram bot
-iden = 7130046808
+iden = 0
 
 token = '' #For security purposes should be set to an enviroment varaible 
 bot = telepot.Bot(token)

@@ -4,7 +4,6 @@ import time
 import logging as logger
 
 #Telegram bot
-#iden = 7130046808
 
 '''
 #Using pythons certifis CA bundle to direct python to the .pem file to verify the SSL certificate when connecting to the telegram api or other websites        
