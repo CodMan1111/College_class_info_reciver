@@ -1,20 +1,19 @@
-import os
 import requests
-import certifi
-import telepot
 from dataclasses import dataclass
 import time
 import logging as logger
 
 #Telegram bot
-iden = 7130046808
+#iden = 7130046808
 
+'''
+#Using pythons certifis CA bundle to direct python to the .pem file to verify the SSL certificate when connecting to the telegram api or other websites        
 os.environ["SSL_CERT_FILE"] = certifi.where()
 token = ''
 bot = telepot.Bot(token)
-
+'''
 ###########################################
-messages = bot.getUpdates()
+#messages = bot.getUpdates()
 ###########################################
 
 #Header/payload information these are example ones
@@ -81,11 +80,11 @@ def class_avaliable(seats):
         return True
 
 #className, timeOfClass, locationOfClass, nameOfProfessor
-def send_message_class_open(identi,inf,website_to_register):
+def send_message_class_open(identi,inf,website_to_register,bot):
     message = f"[*] Class {inf.className} for time period {inf.timeOfClass} at {inf.locationOfClass} with {inf.nameOfProfessor} is available and {inf.seatsLeft} seat left. You can register on: " + website_to_register
     bot.sendMessage(identi,message) #This is the debugger string to find out if class not avaliable -> f"[*] Class {className} for time period {timeOfClass} at {locationOfClass} with {nameOfProfessor} is not available to register yet"
 
-def start_requests(time_interval_requests):
+def start_requests(time_interval_requests,bot,iden):
     while True:
         class_info = fetch_class_info(end_point, payload_Id, header)
 
@@ -97,7 +96,7 @@ def start_requests(time_interval_requests):
 
         information = Info(name_of_professor, time_of_class, location_of_class, class_name, seats_left)
         if class_avaliable(seats_left):
-            send_message_class_open(iden, information, link_To_Sign_up)
+            send_message_class_open(iden, information, link_To_Sign_up,bot)
             break
         time.sleep(time_interval_requests)
 
