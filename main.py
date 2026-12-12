@@ -1,12 +1,12 @@
 import classinfo
 import telepot
-
+import os
 time_interval = 5
 
 #Telegram bot
-iden = 0
+iden = 7130046808
 
-token = '' #For security purposes should be set to an enviroment varaible 
+token = os.getenv('TELEGRAMTOKEN') #For security purposes should be set to an enviroment varaible 
 bot = telepot.Bot(token)
 
 if __name__ == "__main__":
